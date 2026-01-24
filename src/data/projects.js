@@ -28,8 +28,8 @@ export const projects = [
     title: "Personal Portfolio",
     description: "A modern and responsive personal portfolio showcasing projects, skills, and experience with smooth animations.",
     tech: ["React", "Tailwind CSS", "vite"],
-    github: "https://github.com/mohdaffan01",
-    demo: "",
+    github: "https://github.com/mohdaffan01/personal-portfolio",
+    demo: "https://affan-personalportfolio.netlify.app/",
   },
 ];
 
