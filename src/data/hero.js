@@ -1,5 +1,5 @@
 export const heroData = {
-    greeting: "👋 Hello, I'm",
+    greeting: "⚫Hello, I'm",
     name: "Mohd Affan",
     roles: [
         "MERN Stack Developer",

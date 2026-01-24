@@ -1,12 +1,6 @@
 
 export const projects = [
-  {
-    title: "Personal Portfolio",
-    description: "A modern and responsive personal portfolio showcasing projects, skills, and experience with smooth animations.",
-    tech: ["React", "Tailwind CSS", "vite"],
-    github: "https://github.com/mohdaffan01",
-    demo: "",
-  },
+  
   {
     title: "Bank Management System",
     description:
@@ -29,6 +23,13 @@ export const projects = [
     tech: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/mohdaffan01/personal-portfolio",
     demo: "https://github.com/mohdaffan01/",
+  },
+  {
+    title: "Personal Portfolio",
+    description: "A modern and responsive personal portfolio showcasing projects, skills, and experience with smooth animations.",
+    tech: ["React", "Tailwind CSS", "vite"],
+    github: "https://github.com/mohdaffan01",
+    demo: "",
   },
 ];
 

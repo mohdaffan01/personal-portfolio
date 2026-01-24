@@ -14,7 +14,7 @@ export default defineConfig({
       output : {
         manualChunks : {
           vendor : ["react", "react-dom"],
-          icons : ["lucid-react"]
+          icons : ["lucide-react"]
         }
       }
     },
