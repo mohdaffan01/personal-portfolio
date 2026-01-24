@@ -21,7 +21,7 @@ export const projects = [
     title: "Auth-Service",
     description: "Auth-Service is a full-stack authentication application that allows users to securely sign up and log in using valid credentials. The app verifies user input, checks authentication data in the database, and allows access only when the correct username and password are provided. ",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/mohdaffan01/personal-portfolio",
+    github: "https://github.com/mohdaffan01/",
     demo: "https://github.com/mohdaffan01/",
   },
   {
