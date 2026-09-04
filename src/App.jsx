@@ -16,7 +16,7 @@ const App = () => {
   const showScrollTop = useScrollToTop();
 
   return (
-    <div className="min-h-screen bg-black text-slate-200 selection:bg-slate-300 selection:text-black">
+    <div className="min-h-screen bg-black text-slate-200 selection:bg-red-600/50 selection:text-white">
       <CursorTrail />
       <Navigation />
       <Hero hasAnimated={hasAnimated} />
