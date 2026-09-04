@@ -2,6 +2,30 @@
 export const projects = [
 
   {
+  title: "Distributed API Gateway",
+
+  description:
+    "Distributed API Gateway system with a load balancer, multiple gateway instances, health checks, reverse proxying, API routing, and Redis caching for scalable and fault-tolerant request handling.",
+
+  tech: [
+    "Node.js",
+    "Express.js",
+    "HTTP Proxy",
+    "Load Balancing",
+    "Gateway Instances",
+    "Health Checks",
+    "Redis",
+    "API Routing",
+    "Docker",
+    "REST API"
+  ],
+
+  github: "https://github.com/mohdaffan01/distributed-api-gateway",
+
+  demo: "https://github.com/mohdaffan01/distributed-api-gateway",
+},
+
+  {
     title: "Proxy-Server (C)",
     description:
       "Multithreaded HTTP Proxy Server in C using socket programming and POSIX threads with LRU caching for efficient request handling and faster repeated responses.",
@@ -37,14 +61,6 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "vite"],
     github: "https://github.com/mohdaffan01/personal-portfolio",
     demo: "https://affan-personalportfolio.netlify.app/",
-  },
-  {
-    title: "Bank Management System",
-    description:
-      "A desktop-based banking application developed using Java and Swing, designed to manage core banking operations such as account creation, deposits, withdrawals, fund transactions, and invoice generation. The system uses MySQL for secure data storage and ensures reliable transaction handling with a structured backend logic and clean code practices.",
-    tech: ["Java", "Swing", "MySQL", "JDBC"],
-    github: "https://github.com/mohdaffan01/Bank_Management_System",
-    demo: ""
   },
 ];
 

@@ -1,19 +1,19 @@
 export const skills = [
     {
         category: "Frontend & Framework",
-        itmes: ["React", "Tailwind CSS", "BootStrap"]
+        itmes: ["React", "Css", "Tailwind CSS", "BootStrap"]
     },
     {
         category: "Backend",
-        itmes: ["Node.js", "Express", "MongoDb", "MySql" ,"Spring Boot (Basics)"]
+        itmes: ["Node.js", "Express", "MongoDb", "MySql" , "Redis"]
     },
     {
         category: "Tools",
-        itmes: ["Git", "WireShark", "Postman" ,"Figma","Maven"]
+        itmes: ["Git", "Docker", "Postman" ,"Github", "linux"]
     },
     {
         category: "Languages",
-        itmes: ["Java", "JavaScript", "C", "Python"]
+        itmes: ["JavaScript", "Java", "C", "Python"]
     },
     {
         category: "Backend Concepts",
@@ -27,10 +27,10 @@ export const skills = [
     {
         category: "Databases",
         itmes: [
+            "MongoDB",
+            "MySQL",
             "Database Design",
             "Schema Modeling",
-            "SQL ",
-            "Indexing Basics"
         ]
     }
 
