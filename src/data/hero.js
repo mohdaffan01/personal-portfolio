@@ -9,7 +9,6 @@ export const heroData = {
     ],
     description: "I specialize in building secure, scalable, and high-performance server-side applications. I also have a good understanding of frontend development, which helps me create well-integrated, user-friendly web applications with real-world impact.",
     stats: [
-        { number: "2+", label: "Years Experience" },
         { number: "20+", label: "Projects Completed" },
         { number: "100+", label: "DSA Problems Solved" }
 

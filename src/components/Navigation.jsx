@@ -42,12 +42,12 @@ const Navigation = () => {
   ];
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "backdrop-blur-md shadow-sm" : "bg-transparent"}`}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-md border-b border-red-500/80 hover:border-red-600/50 shadow-lg" : "bg-transparent"}`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           <div
-            className={`text-xl font-bold hover:text-gray-800 cursor-pointer ${isScrolled ? "text-gray-400" : "text-shadow-blue-900"}`}
+            className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-red-500 via-red-600 to-red-900 bg-clip-text text-transparent hover:opacity-80 cursor-pointer transition-opacity"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             PortFolio
@@ -59,14 +59,14 @@ const Navigation = () => {
               <a
                 key={item.href}
                 href={item.href}
-                className={`transition-colors ${isScrolled ? "text-blue-200 hover:text-gray-700" : "text-gray-400 hover:text-gray-700"}`}
+                className="relative text-zinc-400 hover:text-red-500 transition-colors font-medium text-sm group py-1"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
               >
-                {" "}
                 {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.9)] transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
           </div>
@@ -74,7 +74,7 @@ const Navigation = () => {
           {/*Mobile button */}
           <button
             onClick={toggleMobileMenu}
-            className={`md:hidden p-2 transition-colors cursor-pointer ${isScrolled ? "text-gray-600 hover:text-black" : "text-gray-700 hover:text-black"} `}
+            className="md:hidden p-2 text-zinc-300 hover:text-red-500 transition-colors cursor-pointer"
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -87,7 +87,7 @@ const Navigation = () => {
         <div
           className={`md:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-64 opacity-100 mt-4" : "max-h-0 opacity-0 overflow-hidden "}`}
         >
-          <div className="bg-gray-800 border  border-gray-900 rounded-lg shadow-lg p-4 space-y-4">
+          <div className="bg-zinc-900/95 border border-zinc-800 rounded-xl shadow-2xl p-4 space-y-4 backdrop-blur-lg">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -96,9 +96,10 @@ const Navigation = () => {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="block text-gray-400 hover:text-blue-900 transition-colors py-2"
+                className="relative text-zinc-300 hover:text-red-500 transition-colors py-2 font-medium group block"
               >
                 {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.9)] transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
           </div>

@@ -9,13 +9,15 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import CursorTrail from "./components/CursorTrail";
 
 const App = () => {
   const hasAnimated = useIntersectionObserver();
   const showScrollTop = useScrollToTop();
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-black text-slate-200 selection:bg-slate-300 selection:text-black">
+      <CursorTrail />
       <Navigation />
       <Hero hasAnimated={hasAnimated} />
       <About hasAnimated={hasAnimated} />
