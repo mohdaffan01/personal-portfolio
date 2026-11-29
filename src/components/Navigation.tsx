@@ -1,117 +1,228 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { Theme } from "../hooks/useTheme";
 
 interface NavItem {
   href: string;
+  id: string;
   label: string;
 }
 
-const Navigation: React.FC = () => {
+interface NavigationProps {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+const navItems: NavItem[] = [
+  { href: "#hero", id: "hero", label: "HOME" },
+  { href: "#about", id: "about", label: "ABOUT" },
+  { href: "#projects", id: "projects", label: "PROJECTS" },
+  { href: "#skills", id: "skills", label: "SKILLS" },
+  { href: "#contact", id: "contact", label: "CONTACT" },
+];
+
+const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
+  const isManualScrollingRef = useRef<boolean>(false);
+  const manualScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const toggleMobileMenu = (): void => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   const closeMobileMenu = (): void => {
     setIsMobileMenuOpen(false);
   };
 
-  const scrollToSection = (href: string): void => {
+  const scrollToSection = (href: string, id: string): void => {
+    setActiveSection(id);
+    isManualScrollingRef.current = true;
+    if (manualScrollTimerRef.current) {
+      clearTimeout(manualScrollTimerRef.current);
+    }
+    manualScrollTimerRef.current = setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 800);
+
+    if (id === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      closeMobileMenu();
+      return;
+    }
     const element = document.querySelector<HTMLElement>(href);
     if (element) {
-      const navHight = 60;
-      const elementPosition = element.offsetTop - navHight;
+      const navHeight = 88;
+      const elementPosition = element.offsetTop - navHeight;
       window.scrollTo({
         top: elementPosition,
         behavior: "smooth",
       });
     }
-    closeMobileMenu(); // close mobile menu after clicking
+    closeMobileMenu();
   };
 
   useEffect(() => {
     const handleScroll = (): void => {
-      setIsScrolled(window.scrollY > 50); //Scrolled down more than 50px
+      if (isManualScrollingRef.current) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSection(navItems[navItems.length - 1].id);
+        return;
+      }
+
+      const scrollPos = window.scrollY + 180;
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navItems[i].id);
+        if (section && section.offsetTop <= scrollPos) {
+          setActiveSection(navItems[i].id);
+          break;
+        }
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (manualScrollTimerRef.current) {
+        clearTimeout(manualScrollTimerRef.current);
+      }
+    };
   }, []);
 
-  const navItems: NavItem[] = [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#skills", label: "skills" },
-    { href: "#contact", label: "Contact" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-md border-b border-red-500/80 hover:border-red-600/50 shadow-lg" : "bg-transparent"}`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4">
-        <div className="flex justify-between items-center">
-          <div
-            className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-red-500 via-red-600 to-red-900 bg-clip-text text-transparent hover:opacity-80 cursor-pointer transition-opacity"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            PortFolio
-          </div>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="relative text-zinc-400 hover:text-red-500 transition-colors font-medium text-sm group py-1"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.9)] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ))}
-          </div>
-
-          {/*Mobile button */}
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-3 sm:px-6">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-zinc-200/90 bg-white/85 px-4 py-2.5 shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-[#262a31] dark:bg-[#16191d]/90 dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center justify-between gap-4">
+          {/* Left Brand Emblem */}
           <button
-            onClick={toggleMobileMenu}
-            className="md:hidden p-2 text-zinc-300 hover:text-red-500 transition-colors cursor-pointer"
+            type="button"
+            onClick={() => scrollToSection("#hero", "hero")}
+            className="flex items-center gap-3 text-left cursor-pointer group"
           >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-sm font-bold text-[#111315] transition-colors group-hover:border-[#ff7a18]/60 dark:border-[#2e333c] dark:bg-[#1e2228] dark:text-[#f4f4f5]">
+              <span>A</span>
+              <span className="absolute -top-0.5 right-0.5 h-2 w-2 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
+            </div>
+            <div className="leading-tight">
+              <div className="text-sm font-bold tracking-[0.18em] text-[#111315] dark:text-[#f4f4f5]">
+                AFFAN
+              </div>
+              <div className="font-mono text-[9px] tracking-[0.18em] text-zinc-500 uppercase dark:text-[#7c828d]">
+                FULL STACK DEVELOPER
+              </div>
+            </div>
           </button>
+
+          {/* Center Floating Pill Nav */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center rounded-full border border-zinc-200 bg-zinc-100/90 p-1 dark:border-[#2a2f38] dark:bg-[#1c2026]"
+          >
+            {navItems.map((item, idx) => {
+              const isActive = activeSection === item.id;
+              const hideDivider = isActive || (idx > 0 && activeSection === navItems[idx - 1].id);
+              return (
+                <React.Fragment key={item.id}>
+                  {idx > 0 && (
+                    <span
+                      className={`mx-1 h-3.5 w-px shrink-0 transition-opacity duration-150 ${
+                        hideDivider
+                          ? "opacity-0"
+                          : "bg-zinc-300 opacity-100 dark:bg-[#2c313a]"
+                      }`}
+                    />
+                  )}
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.href, item.id);
+                    }}
+                    className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${
+                      isActive
+                        ? "border-zinc-300/80 bg-white text-[#111315] shadow-xs dark:border-[#343a44] dark:bg-[#262b33] dark:text-[#f4f4f5]"
+                        : "border-transparent text-zinc-600 hover:text-[#111315] dark:text-[#8b919c] dark:hover:text-[#f4f4f5]"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
+                    )}
+                    <span>{item.label}</span>
+                  </a>
+                </React.Fragment>
+              );
+            })}
+          </nav>
+
+          {/* Right: Circular Theme Toggle + Mobile Menu Button */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-[#ff7a18] shadow-[0_0_16px_rgba(255,122,24,0.18)] transition-all duration-300 hover:scale-105 hover:border-[#ff7a18]/60 hover:shadow-[0_0_20px_rgba(255,122,24,0.35)] cursor-pointer dark:border-[#2e333c] dark:bg-[#1e2329] dark:text-[#ff8a2b] dark:shadow-[inset_0_0_12px_rgba(255,122,24,0.16)]"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleMobileMenu}
+              aria-label="Toggle mobile menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-zinc-700 transition-colors hover:border-[#ff7a18]/60 hover:text-[#ff7a18] cursor-pointer md:hidden dark:border-[#2e333c] dark:bg-[#1e2329] dark:text-zinc-300"
+            >
+              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
-        {/* Mobile menu */}
+
+        {/* Mobile Menu */}
         <div
-          className={`md:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-64 opacity-100 mt-4" : "max-h-0 opacity-0 overflow-hidden "}`}
+          className={`md:hidden transition-all duration-300 ease-in-out ${
+            isMobileMenuOpen ? "mt-3 max-h-80 opacity-100" : "max-h-0 overflow-hidden opacity-0"
+          }`}
         >
-          <div className="bg-zinc-900/95 border border-zinc-800 rounded-xl shadow-2xl p-4 space-y-4 backdrop-blur-lg">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="relative text-zinc-300 hover:text-red-500 transition-colors py-2 font-medium group block"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.9)] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ))}
+          <div className="space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 dark:border-[#2a2f38] dark:bg-[#1c2026]">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.href, item.id);
+                  }}
+                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
+                    isActive
+                      ? "bg-white text-[#111315] dark:bg-[#262b33] dark:text-[#f4f4f5]"
+                      : "text-zinc-600 hover:text-[#ff7a18] dark:text-[#8b919c]"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isActive
+                        ? "bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]"
+                        : "bg-zinc-300 dark:bg-zinc-600"
+                    }`}
+                  />
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { skills } from "../data/skills";
 import { AnimatedSections } from "../hooks/useIntersectionObserver";
+import SectionHeader from "./SectionHeader";
 
 interface SkillsProps {
     hasAnimated: AnimatedSections;
@@ -8,26 +9,51 @@ interface SkillsProps {
 
 const Skills: React.FC<SkillsProps> = ({ hasAnimated }) => {
     return (
-        <section id="skills" className="py-20 px-6 bg-zinc-950 text-white border-t border-zinc-800/80">
-            <div className="max-w-6xl mx-auto">
-                <div className={`transition-all duration-1000 ${hasAnimated.skills ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}> 
-                    <h2 className="text-4xl font-extrabold mb-12 text-center text-slate-200 tracking-tight">Skills & Technologies</h2>
-                    <div className="grid md:grid-cols-3 gap-8">{skills.map((skillGroup, index) => (
-                        <div key={index} className="bg-zinc-900/70 p-8 rounded-xl border border-zinc-800 hover:border-red-500/60 hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all duration-300">
-                            <h3 className="text-xl font-semibold mb-6 text-slate-200 text-center border-b border-zinc-800 pb-3">
-                                {skillGroup.category}
-                            </h3>
-                            <div className="space-y-3">
+        <section
+            id="skills"
+            className={`relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm transition-all duration-1000 sm:p-10 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] ${
+                hasAnimated.skills ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+        >
+            <div className="relative z-10">
+                <SectionHeader
+                    number="03"
+                    eyebrow="// TECH STACK"
+                    title="Skills & Technologies"
+                    activeDotIndex={1}
+                />
+
+                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                    {skills.map((skillGroup, index) => (
+                        <div
+                            key={index}
+                            className="group rounded-2xl border border-zinc-200 bg-zinc-50/90 p-6 transition-all duration-300 hover:border-[#ff7a18]/45 dark:border-[#2a2f37] dark:bg-[#1d2025]"
+                        >
+                            <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-[#2a2f37]">
+                                <div className="flex items-center gap-2">
+                                    <span className="font-mono text-[11px] text-zinc-400 dark:text-[#6b7280]">
+                                        0{index + 1}
+                                    </span>
+                                    <span className="text-[#ff7a18]">—</span>
+                                    <h3 className="text-base font-semibold text-[#111315] dark:text-[#f4f4f5]">
+                                        {skillGroup.category}
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap gap-2">
                                 {skillGroup.itmes.map((skill, skillIndex) => (
-                                    <div key={skillIndex} className="flex items-center">
-                                        <div className="w-2 h-2 bg-slate-300 rounded-full mr-3 shadow-[0_0_8px_rgba(203,213,225,0.8)]"></div>
-                                        <span className="text-zinc-300 font-medium">{skill}</span>
-                                    </div>
+                                    <span
+                                        key={skillIndex}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 dark:border-[#2e343d] dark:bg-[#23272e] dark:text-[#cbd5e1]"
+                                    >
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a18]" />
+                                        {skill}
+                                    </span>
                                 ))}
                             </div>
                         </div>
                     ))}
-                    </div>
                 </div>
             </div>
         </section>

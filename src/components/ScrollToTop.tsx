@@ -13,8 +13,13 @@ const ScrollToTop: React.FC<ScrollToTopProps> = ({ showScrollTop }) => {
     if (!showScrollTop) return null;
 
     return (
-        <button onClick={scrollToTop} className="fixed bottom-8 right-8 bg-zinc-900 text-slate-200 border border-slate-700 p-3 rounded-full hover:bg-zinc-800 hover:text-red-500 hover:border-red-500/60 hover:shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 z-50">
-            <ArrowUp className="w-5 h-5" />
+        <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className="fixed bottom-8 right-8 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-[#ff7a18] shadow-lg transition-all duration-300 hover:scale-110 hover:border-[#ff7a18] hover:shadow-[0_0_20px_rgba(255,122,24,0.35)] cursor-pointer dark:border-[#323740] dark:bg-[#1e2228] dark:text-[#ff8a2b]"
+        >
+            <ArrowUp className="h-4 w-4" />
         </button>
     );
 };

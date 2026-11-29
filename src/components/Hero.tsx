@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { heroData } from "../data/hero";
 import { AnimatedSections } from "../hooks/useIntersectionObserver";
 
@@ -14,17 +14,16 @@ const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
     const [typingSpeed, setTypingSpeed] = useState<number>(150);
 
     const { roles } = heroData;
+
     useEffect(() => {
         const currentRole = roles[currentTextIndex];
         if (!isDeleting) {
-            //typing effect
             if (currentText.length < currentRole.length) {
                 const timeout = setTimeout(() => {
                     setCurrentText(currentRole.slice(0, currentText.length + 1));
                 }, typingSpeed);
                 return () => clearTimeout(timeout);
             } else {
-                //wait before starting to delete
                 const timeout = setTimeout(() => {
                     setIsDeleting(true);
                     setTypingSpeed(100);
@@ -32,7 +31,6 @@ const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
                 return () => clearTimeout(timeout);
             }
         } else {
-            //deleting effect 
             if (currentText.length > 0) {
                 const timeout = setTimeout(() => {
                     setCurrentText(currentText.slice(0, currentText.length - 1));
@@ -46,116 +44,263 @@ const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
         }
     }, [currentText, currentTextIndex, isDeleting, typingSpeed, roles]);
 
-    const scrollToAbout = (): void => {
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-    };
-
     return (
         <section
-            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black text-slate-200 py-20 cursor-default"
+            id="hero"
+            className={`relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm transition-all duration-1000 sm:p-11 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
+                hasAnimated.hero !== false
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-8"
+            }`}
         >
-            {/* background element */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute -top-4 -right-40 w-96 h-96 bg-slate-300/10 rounded-full opacity-30 blur-3xl animate-pulse"></div>
+            {/* Ambient Orange Corner Glow */}
+            <div className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#ff7a18]/12 blur-[90px]" />
 
-                <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-zinc-500/20 rounded-full opacity-20 blur-3xl animate-pulse delay-1000"></div>
+            <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.25fr_0.95fr]">
+                {/* Left Content */}
+                <div>
+                    {/* Section Number Badge + Greeting Eyebrow */}
+                    <div className="mb-6 flex items-start gap-4">
+                        <div className="flex flex-col items-center gap-1.5 pt-0.5">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-300 bg-zinc-100 font-mono text-xs font-medium text-zinc-600 dark:border-[#2d323a] dark:bg-[#20242a] dark:text-[#9ca3af]">
+                                00
+                            </div>
+                            <div className="flex items-center gap-1">
+                                <span className="h-1 w-1 rounded-full bg-zinc-600 dark:bg-zinc-300" />
+                                <span className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+                                <span className="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+                            </div>
+                        </div>
 
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-slate-400/10 rounded-full opacity-20 blur-3xl animate-pulse delay-1000">
-                </div>
-            </div>
+                        <div className="mt-1 hidden h-8 w-px bg-zinc-200 dark:bg-[#2a2f37] sm:block" />
 
-            {/* Grid Pattern */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-
-            <div className="relative z-10 max-w-6xl mx-auto px-6 text-center h-full flex flex-col justify-center">
-                <div id="hero" className={`transition-all duration-1000 ${hasAnimated.hero !== false
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-10'}`}>
-
-                    {/* greeting */}
-                    <div className="relative z-10 mb-4">
-                        <span className="inline-block px-4 py-2 bg-zinc-900 border border-slate-700/60 text-slate-300 rounded-full text-sm font-medium animate-fade-in shadow-sm">
-                            {heroData.greeting}
-                        </span>
+                        <div className="flex items-center gap-2 pt-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
+                            <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-zinc-500 uppercase dark:text-[#7c828d]">
+                                PORTFOLIO // {heroData.greeting}
+                            </span>
+                        </div>
                     </div>
-                    {/* name */}
-                    <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-4 bg-gradient-to-r from-slate-100 via-slate-300 to-zinc-400 bg-clip-text text-transparent animate-fade-in-up">
+
+                    {/* Name */}
+                    <h1 className="text-4xl font-extrabold tracking-tight text-[#111315] sm:text-6xl dark:text-[#f4f4f5]">
                         {heroData.name}
                     </h1>
 
                     {/* Typewriter Role */}
-                    <div className="h-12 md:h-16 mb-6 flex items-center justify-center">
-                        <h2 className="text-2xl md:text-4xl font-semibold text-slate-200">
-                            I am a {' '}
-                            <span className="relative">
-                                <span className="text-red-500 font-extrabold drop-shadow-[0_0_12px_rgba(239,68,68,0.7)]">{currentText}
-                                    <span className="animate-pulse text-red-500 font-extrabold">|</span>
-                                </span>
-                                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-red-500 via-red-500/80 to-transparent shadow-[0_0_10px_rgba(239,68,68,0.6)]"></span>
+                    <div className="mt-3 min-h-[3.2rem] sm:min-h-[3.5rem]">
+                        <h2 className="text-xl font-medium text-zinc-600 sm:text-2xl dark:text-[#a1a6b0]">
+                            I am a{" "}
+                            <span className="font-semibold text-[#ff7a18]">
+                                {currentText}
+                                <span className="animate-pulse font-bold text-[#ff7a18]">|</span>
                             </span>
                         </h2>
                     </div>
 
-                    {/* description */}
-                    <p className="text-base md:text-lg text-zinc-400 mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in-up delay-200">{heroData.description}</p>
+                    {/* Description */}
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#8b919c]">
+                        {heroData.description}
+                    </p>
 
-                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8 animate-fade-in-up delay-300">
-                        {heroData.ctaButtons.map((button, index) => (
-                            <a key={index} href={button.href} className={`px-6 py-3 rounded-lg transition-all duration-300 font-semibold text-sm ${button.variant === 'primary' ? 'bg-gradient-to-r from-slate-200 via-zinc-300 to-slate-300 text-zinc-950 shadow-md hover:from-slate-100 hover:to-zinc-200 hover:text-red-600 hover:shadow-[0_0_15px_rgba(239,68,68,0.3)] transform hover:scale-105' : 'border border-slate-700 bg-zinc-900/60 text-slate-300 hover:bg-zinc-800 hover:text-red-500 hover:border-red-500/60'}`}>
-                                {button.text}
-                            </a>
-                        ))}
+                    {/* CTA Pill Buttons */}
+                    <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                        {heroData.ctaButtons.map((button, index) =>
+                            button.variant === "primary" ? (
+                                <a
+                                    key={index}
+                                    href={button.href}
+                                    className="group inline-flex items-center gap-3 rounded-full border border-zinc-800 bg-[#1c2026] py-1.5 pr-5 pl-1.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:border-[#ff7a18]/70 hover:shadow-[0_0_20px_rgba(255,122,24,0.25)] dark:border-[#343a44] dark:bg-[#23272e]"
+                                >
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a2b] to-[#f96302] text-white shadow-[0_0_16px_rgba(255,122,24,0.65)] transition-transform duration-300 group-hover:scale-105">
+                                        <ArrowRight className="h-4 w-4" />
+                                    </span>
+                                    <span>{button.text}</span>
+                                </a>
+                            ) : (
+                                <a
+                                    key={index}
+                                    href={button.href}
+                                    className="inline-flex items-center rounded-full border border-zinc-300 bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-all duration-300 hover:border-[#ff7a18]/60 hover:text-[#ff7a18] dark:border-[#2e333c] dark:bg-[#1e2228] dark:text-[#d4d4d8] dark:hover:text-white"
+                                >
+                                    {button.text}
+                                </a>
+                            )
+                        )}
                     </div>
 
-                    {/* Social links */}
-                    <div className="flex justify-center space-x-6 mb-8 animate-fade-in-up delay-400">
-                        {heroData.socialLinks.map((social, index) => {
-                            const IconComponent =
-                                social.icon === "Github"
-                                    ? Github
-                                    : social.icon === "Linkedin"
-                                        ? Linkedin
-                                        : Mail;
+                    {/* Social Links + Stats */}
+                    <div className="mt-7 flex flex-wrap items-center gap-6 border-t border-zinc-200 pt-6 dark:border-[#262a31]">
+                        <div className="flex items-center gap-2.5">
+                            {heroData.socialLinks.map((social, index) => {
+                                const IconComponent =
+                                    social.icon === "Github"
+                                        ? Github
+                                        : social.icon === "Linkedin"
+                                          ? Linkedin
+                                          : Mail;
 
-                            return (
-                                <a key={index} href={social.url}
-                                    className="group p-3 bg-zinc-900/80 border border-slate-800 rounded-full shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-110 hover:border-red-500/50 hover:bg-zinc-800">
-                                    <IconComponent className="w-5 h-5 text-zinc-400 group-hover:text-red-500 transition-colors" /> </a>
-                            );
-                        })}
+                                return (
+                                    <a
+                                        key={index}
+                                        href={social.url}
+                                        target={social.url.startsWith("http") ? "_blank" : undefined}
+                                        rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                                        aria-label={social.name}
+                                        className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-zinc-600 transition-all duration-300 hover:scale-105 hover:border-[#ff7a18]/60 hover:text-[#ff7a18] dark:border-[#2e333c] dark:bg-[#1f2329] dark:text-[#9ca3af] dark:hover:text-[#ff8a2b]"
+                                    >
+                                        <IconComponent className="h-4 w-4" />
+                                    </a>
+                                );
+                            })}
+                        </div>
+
+                        <div className="hidden h-7 w-px bg-zinc-200 sm:block dark:bg-[#2a2f37]" />
+
+                        <div className="flex items-center gap-6">
+                            {heroData.stats.map((stat, index) => (
+                                <div key={index}>
+                                    <div className="text-lg font-bold text-[#111315] dark:text-[#f4f4f5]">
+                                        {stat.number}
+                                    </div>
+                                    <div className="font-mono text-[10px] tracking-[0.12em] text-zinc-500 uppercase dark:text-[#7c828d]">
+                                        {stat.label}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
+                </div>
 
-                    {/* Stats  */}
-                    <div className="grid grid-cols-2 gap-6 max-w-md mx-auto mb-8 animate-fade-in-up delay-500 border-t border-b border-zinc-800/80 py-6">
-                        {heroData.stats.map((stat, index) => (
-                            <div key={index} className="text-center">
-                                <div className="text-2xl md:text-3xl font-extrabold text-slate-200 mb-1">{stat.number}</div>
-                                <div className="text-xs text-zinc-400 font-medium tracking-wide uppercase">{stat.label}</div>
-                            </div>
-                        ))}
-                    </div>
+                {/* Right Column: Orbital Sphere Visual (Inspired by Reference Hero) */}
+                <div className="relative mx-auto flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
+                    <svg
+                        viewBox="0 0 320 320"
+                        className="h-full w-full overflow-visible"
+                        aria-hidden="true"
+                    >
+                        <defs>
+                            <radialGradient id="heroSphereGrad" cx="35%" cy="32%" r="65%">
+                                <stop offset="0%" stopColor="#ffffff" />
+                                <stop offset="45%" stopColor="#d4d4d8" />
+                                <stop offset="85%" stopColor="#52525b" />
+                                <stop offset="100%" stopColor="#27272a" />
+                            </radialGradient>
+                            <radialGradient id="heroOrangeGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stopColor="#ff7a18" stopOpacity="0.45" />
+                                <stop offset="100%" stopColor="#ff7a18" stopOpacity="0" />
+                            </radialGradient>
+                            <filter id="orangeDotGlow" x="-100%" y="-100%" width="300%" height="300%">
+                                <feGaussianBlur stdDeviation="4" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
 
-                    {/* Scroll indicator  */}
-                    <div className="animate-bounce">
-                        <button onClick={scrollToAbout} className="group flex flex-col items-center text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.7)] hover:drop-shadow-[0_0_22px_rgba(239,68,68,1)] hover:scale-110 transition-all duration-300 cursor-pointer">
-                            <span className="text-xs uppercase tracking-wider mb-2 font-semibold">Learn more</span>
-                            <ArrowDown className="w-5 h-5 group-hover:transform group-hover:translate-y-1 transition-all duration-300 text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] group-hover:drop-shadow-[0_0_22px_rgba(239,68,68,1)]" />
-                        </button>
-                    </div>
+                        {/* Soft Orange Halo */}
+                        <circle cx="160" cy="160" r="105" fill="url(#heroOrangeGlow)" />
 
+                        {/* Concentric Measurement Rings */}
+                        <circle
+                            cx="160"
+                            cy="160"
+                            r="142"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                            className="text-zinc-300 dark:text-white/12"
+                        />
+                        <circle
+                            cx="160"
+                            cy="160"
+                            r="116"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                            strokeDasharray="3 6"
+                            className="text-zinc-300 dark:text-white/15"
+                        />
+                        <circle
+                            cx="160"
+                            cy="160"
+                            r="88"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                            strokeDasharray="1 5"
+                            className="text-zinc-400/70 dark:text-white/20"
+                        />
+
+                        {/* Crosshair Axis Lines */}
+                        <line
+                            x1="12"
+                            y1="160"
+                            x2="308"
+                            y2="160"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                            strokeDasharray="2 4"
+                            className="text-zinc-300 dark:text-white/10"
+                        />
+                        <line
+                            x1="160"
+                            y1="12"
+                            x2="160"
+                            y2="308"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                            strokeDasharray="2 4"
+                            className="text-zinc-300 dark:text-white/10"
+                        />
+
+                        {/* Center 3D Sphere */}
+                        <circle cx="160" cy="160" r="56" fill="url(#heroSphereGrad)" />
+                        <ellipse
+                            cx="142"
+                            cy="140"
+                            rx="16"
+                            ry="10"
+                            transform="rotate(-28 142 140)"
+                            fill="#ffffff"
+                            opacity="0.55"
+                        />
+
+                        {/* Glowing Center Core Dot */}
+                        <circle
+                            cx="160"
+                            cy="160"
+                            r="4"
+                            fill="#ff7a18"
+                            filter="url(#orangeDotGlow)"
+                        />
+
+                        {/* Tilted Orange Orbital Ring */}
+                        <g transform="rotate(-16 160 160)">
+                            <ellipse
+                                cx="160"
+                                cy="160"
+                                rx="126"
+                                ry="44"
+                                fill="none"
+                                stroke="#ff7a18"
+                                strokeWidth="1.5"
+                                strokeOpacity="0.85"
+                            />
+                            {/* Orbiting Glowing Node */}
+                            <circle
+                                cx="268"
+                                cy="184"
+                                r="4.5"
+                                fill="#ff7a18"
+                                filter="url(#orangeDotGlow)"
+                            />
+                            <circle cx="48" cy="142" r="2.5" fill="#9ca3af" opacity="0.7" />
+                        </g>
+                    </svg>
                 </div>
             </div>
-            
-            {/* Floating Element  */}
-            <div className="absolute top-20 left-10 w-4 h-4 bg-zinc-700  opacity-40 animate-float"></div>
-            <div className="absolute top-40 right-20 w-6 h-6 bg-red-900  opacity-40 animate-float delay-1000"></div>
-            <div className="absolute bottom-40 left-20 w-3 h-3 bg-zinc-700 opacity-40 animate-float delay-2000"></div>
-            <div className="absolute bottom-40 right-20 w-5 h-5 bg-zinc-700 opacity-40 animate-float delay-1000"></div>
-            <div className="absolute top-60 left-30 w-4 h-4 bg-red-700 opacity-40 animate-float"></div>
-            <div className="absolute top-80 right-30 w-6 h-6 bg-red-900  opacity-40 animate-float delay-2000"></div>
-            <div className="absolute top-100 right-20 w-6 h-6 bg-zinc-800  opacity-40 animate-float delay-3000"></div>
-            
         </section>
     );
 };
