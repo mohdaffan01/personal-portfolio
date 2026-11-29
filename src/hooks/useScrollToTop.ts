@@ -1,15 +1,15 @@
 
 import { useState, useEffect } from "react";
 
-export const useScrollToTop = () => {
-    const [showScrollTop, setShowScrollTop ] = useState(false);
+export const useScrollToTop = (): boolean => {
+    const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
 
-    useEffect (()=>{
+    useEffect(() => {
         //Add smooth scrolling to html element 
         document.documentElement.style.scrollBehavior = 'smooth';
-        const handleScroll = () => {
+        const handleScroll = (): void => {
             setShowScrollTop(window.scrollY > 400);
-        }
+        };
         window.addEventListener('scroll', handleScroll);
 
         return () =>{

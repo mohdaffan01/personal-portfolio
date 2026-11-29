@@ -11,7 +11,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import CursorTrail from "./components/CursorTrail";
 
-const App = () => {
+const App: React.FC = () => {
   const hasAnimated = useIntersectionObserver();
   const showScrollTop = useScrollToTop();
 

@@ -1,5 +1,13 @@
 
-export const projects = [
+export interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  github: string;
+  demo: string;
+}
+
+export const projects: Project[] = [
 
   {
   title: "Distributed API Gateway",

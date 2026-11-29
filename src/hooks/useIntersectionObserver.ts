@@ -8,8 +8,10 @@ It does not repeat when you scroll again
 * */
 import { useState, useEffect } from "react";
 
-export const useIntersectionObserver = () => {
-    const [hasAnimated, setHasAnimated] = useState({});
+export type AnimatedSections = Record<string, boolean>;
+
+export const useIntersectionObserver = (): AnimatedSections => {
+    const [hasAnimated, setHasAnimated] = useState<AnimatedSections>({});
 
     useEffect(() => {
         const observer = new IntersectionObserver(

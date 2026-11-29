@@ -1,4 +1,10 @@
-export const contactLinks = [
+export interface ContactLink {
+    href: string;
+    label: string;
+    className: string;
+}
+
+export const contactLinks: ContactLink[] = [
     {
         href: "mailto:mohdaffan338@gmail.com",
         label: "Email Me",

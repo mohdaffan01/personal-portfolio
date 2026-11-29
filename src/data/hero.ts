@@ -1,4 +1,31 @@
-export const heroData = {
+export interface HeroStat {
+    number: string;
+    label: string;
+}
+
+export interface HeroSocialLink {
+    name: string;
+    url: string;
+    icon: string;
+}
+
+export interface HeroCtaButton {
+    text: string;
+    href: string;
+    variant: "primary" | "secondary";
+}
+
+export interface HeroData {
+    greeting: string;
+    name: string;
+    roles: string[];
+    description: string;
+    stats: HeroStat[];
+    socialLinks: HeroSocialLink[];
+    ctaButtons: HeroCtaButton[];
+}
+
+export const heroData: HeroData = {
     greeting: "⚫Hello, I'm",
     name: "Mohd Affan",
     roles: [

@@ -1,4 +1,10 @@
-export const skills = [
+
+export interface SkillCategory {
+  category: string;
+  itmes: string[];
+}
+
+export const skills:SkillCategory[] = [
     {
         category: "Frontend & Framework",
         itmes: ["React", "Css", "Tailwind CSS", "BootStrap"]
