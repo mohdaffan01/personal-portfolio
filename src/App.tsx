@@ -17,7 +17,7 @@ const App: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#f4f5f7] text-[#111315] dark:bg-[#111315] dark:text-[#f4f4f5] selection:bg-[#ff7a18]/30 selection:text-[#ff7a18] dark:selection:text-white transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#efeae0] text-[#1c1917] dark:bg-[#111315] dark:text-[#f4f4f5] selection:bg-[#ff7a18]/30 selection:text-[#ff7a18] dark:selection:text-white transition-colors duration-300">
       {/* Subtle Grid + Ambient Orange Glow Orbs */}
       <div className="pointer-events-none fixed inset-0 bg-tech-grid" />
       <div className="pointer-events-none fixed -top-16 -left-24 h-80 w-80 rounded-full bg-[#ff7a18]/12 dark:bg-[#ff7a18]/18 blur-[110px]" />

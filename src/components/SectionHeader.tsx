@@ -22,7 +22,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div className="flex items-start gap-4">
         {/* Section Number Badge + 3 Dots */}
         <div className="flex flex-col items-center gap-1.5 pt-0.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-300 bg-zinc-100 font-mono text-xs font-medium text-zinc-600 dark:border-[#2d323a] dark:bg-[#20242a] dark:text-[#9ca3af]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ddd6c8] bg-[#f2ede2] font-mono text-xs font-medium text-[#57534e] dark:border-[#2d323a] dark:bg-[#20242a] dark:text-[#9ca3af]">
             {number}
           </div>
           <div className="flex items-center gap-1">
@@ -31,8 +31,8 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
                 key={dot}
                 className={`h-1 w-1 rounded-full ${
                   dot === activeDotIndex
-                    ? "bg-zinc-600 dark:bg-zinc-300"
-                    : "bg-zinc-300 dark:bg-zinc-600"
+                    ? "bg-[#57534e] dark:bg-zinc-300"
+                    : "bg-[#d6cfc2] dark:bg-zinc-600"
                 }`}
               />
             ))}
@@ -40,21 +40,21 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
         </div>
 
         {/* Vertical Divider */}
-        <div className="mt-1 hidden h-10 w-px bg-zinc-200 dark:bg-[#2a2f37] sm:block" />
+        <div className="mt-1 hidden h-10 w-px bg-[#e2dbcd] dark:bg-[#2a2f37] sm:block" />
 
         {/* Eyebrow + Title + Subtitle */}
         <div>
           <div className="mb-1.5 flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
-            <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-zinc-500 uppercase dark:text-[#7c828d]">
+            <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#78716c] uppercase dark:text-[#7c828d]">
               {eyebrow}
             </span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-[#111315] dark:text-[#f4f4f5] sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#1c1917] dark:text-[#f4f4f5] sm:text-4xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-[#9ca3af] sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#57534e] dark:text-[#9ca3af] sm:text-base">
               {subtitle}
             </p>
           )}

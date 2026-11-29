@@ -23,7 +23,7 @@ const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
     return (
         <section
             id="contact"
-            className={`relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm transition-all duration-1000 delay-300 sm:p-10 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] ${
+            className={`relative overflow-hidden rounded-3xl border border-[#ddd6c8] bg-[#faf7f0] p-7 shadow-sm transition-all duration-1000 delay-300 sm:p-10 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] ${
                 hasAnimated.contact ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
@@ -38,40 +38,40 @@ const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
 
                 {/* Two Info Cards Matching Reference Contact Layout */}
                 <div className="mt-8 grid gap-5 md:grid-cols-2">
-                    <div className="rounded-2xl border border-zinc-200 bg-zinc-50/90 p-6 transition-colors hover:border-[#ff7a18]/45 sm:p-7 dark:border-[#2a2f37] dark:bg-[#1d2025]">
+                    <div className="rounded-2xl border border-[#e2dbcd] bg-[#f3eee4] p-6 transition-colors hover:border-[#ff7a18]/45 sm:p-7 dark:border-[#2a2f37] dark:bg-[#1d2025]">
                         <div className="mb-5 flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 bg-white text-[#ff7a18] dark:border-[#323741] dark:bg-[#252930]">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d8d0c1] bg-[#faf7f0] text-[#ff7a18] dark:border-[#323741] dark:bg-[#252930]">
                                 <Sparkles className="h-4 w-4" />
                             </div>
-                            <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-500 uppercase dark:text-[#7c828d]">
+                            <span className="font-mono text-[11px] tracking-[0.18em] text-[#78716c] uppercase dark:text-[#7c828d]">
                                 PROJECTS &amp; IDEAS
                             </span>
                         </div>
-                        <h3 className="text-xl font-bold tracking-tight text-[#111315] dark:text-[#f4f4f5]">
+                        <h3 className="text-xl font-bold tracking-tight text-[#1c1917] dark:text-[#f4f4f5]">
                             Have a project or an idea?
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-[#9ca3af]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#57534e] dark:text-[#9ca3af]">
                             Want to check my availability for a full-stack or backend role, or just want to geek out about an idea you have? My inbox is open.
                         </p>
                     </div>
 
-                    <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/90 p-6 transition-colors hover:border-[#ff7a18]/45 sm:p-7 dark:border-[#2a2f37] dark:bg-[#1d2025]">
+                    <div className="relative overflow-hidden rounded-2xl border border-[#e2dbcd] bg-[#f3eee4] p-6 transition-colors hover:border-[#ff7a18]/45 sm:p-7 dark:border-[#2a2f37] dark:bg-[#1d2025]">
                         {/* Subtle Warm Top-Right Glow Like Reference */}
                         <div className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[#ff7a18]/18 blur-2xl" />
 
                         <div className="relative z-10">
                             <div className="mb-5 flex items-center gap-3">
-                                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 bg-white text-[#ff7a18] dark:border-[#323741] dark:bg-[#252930]">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d8d0c1] bg-[#faf7f0] text-[#ff7a18] dark:border-[#323741] dark:bg-[#252930]">
                                     <Sprout className="h-4 w-4" />
                                 </div>
-                                <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-500 uppercase dark:text-[#7c828d]">
+                                <span className="font-mono text-[11px] tracking-[0.18em] text-[#78716c] uppercase dark:text-[#7c828d]">
                                     OPEN TO COLLABORATE
                                 </span>
                             </div>
-                            <h3 className="text-xl font-bold tracking-tight text-[#111315] dark:text-[#f4f4f5]">
+                            <h3 className="text-xl font-bold tracking-tight text-[#1c1917] dark:text-[#f4f4f5]">
                                 Building something impactful?
                             </h3>
-                            <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-[#9ca3af]">
+                            <p className="mt-2.5 text-sm leading-relaxed text-[#57534e] dark:text-[#9ca3af]">
                                 If you or your team need scalable MERN stack or Java backend engineering with clean architecture and reliable performance, just reach out.
                             </p>
                         </div>

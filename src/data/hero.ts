@@ -34,10 +34,10 @@ export const heroData: HeroData = {
         "Node.js Specialist",
         "Creative Coder"
     ],
-    description: "I specialize in building secure, scalable, and high-performance server-side applications. I also have a good understanding of frontend development, which helps me create well-integrated, user-friendly web applications with real-world impact.",
+    description: "I specialize in building secure, scalable, and high-performance full-stack applications using React, Node.js, JavaScript, and TypeScript. I have a strong understanding of System Design (HLD & LLD), SQL, Docker, and AI-powered application development, enabling me to build efficient, reliable, and user-friendly applications that solve real-world problems.",
     stats: [
-        { number: "20+", label: "Projects Completed" },
-        { number: "100+", label: "DSA Problems Solved" }
+        { number: "50+", label: "Projects Completed" },
+        { number: "130+", label: "DSA Problems Solved" }
 
     ],
     socialLinks: [

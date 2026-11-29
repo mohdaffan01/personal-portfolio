@@ -7,7 +7,7 @@ const STORAGE_KEY = "portfolio-theme";
 export const useTheme = (): { theme: Theme; toggleTheme: () => void } => {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === "light" || saved === "dark" ? saved : "dark";
+    return saved === "light" || saved === "dark" ? saved : "light";
   });
 
   useEffect(() => {
