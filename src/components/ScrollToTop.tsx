@@ -1,8 +1,12 @@
 import React from "react";
 import { ArrowUp } from "lucide-react";
 
-const ScrollToTop = ({ showScrollTop }) => {
-    const scrollToTop = () => {
+interface ScrollToTopProps {
+    showScrollTop: boolean;
+}
+
+const ScrollToTop: React.FC<ScrollToTopProps> = ({ showScrollTop }) => {
+    const scrollToTop = (): void => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 

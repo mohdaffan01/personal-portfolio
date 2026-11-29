@@ -1,7 +1,12 @@
 import React from "react";
 import { Github, ExternalLink } from 'lucide-react';
+import { Project } from "../data/projects";
 
-const ProjectCard = ({ project }) => {
+interface ProjectCardProps {
+    project: Project;
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     return (
         <div className="group bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden hover:border-red-500/60 hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
             <div className="h-48 bg-linear-to-br from-zinc-800 to-black flex items-center justify-center border-b border-zinc-800/60">
@@ -33,7 +38,7 @@ const ProjectCard = ({ project }) => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default ProjectCard;

@@ -1,9 +1,14 @@
 import React from "react";
-import { Mail , Github , Linkedin } from "lucide-react";
+import { Mail, Github, Linkedin } from "lucide-react";
 import { contactLinks } from '../data/contact';
+import { AnimatedSections } from "../hooks/useIntersectionObserver";
 
-const Contact = ({ hasAnimated }) => {
-    const iconMap = {
+interface ContactProps {
+    hasAnimated: AnimatedSections;
+}
+
+const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
+    const iconMap: Record<string, React.ReactNode> = {
         "Email Me": <Mail className="w-5 h-5 mr-2" />,
         "Github": <Github className="w-5 h-5 mr-2" />,
         "LinkedIn": <Linkedin className="w-5 h-5 mr-2" />,
@@ -13,7 +18,6 @@ const Contact = ({ hasAnimated }) => {
         ...link,
         icon: iconMap[link.label]
     }));
-
 
     return (
         <section id="contact" className="py-20 px-6 bg-black text-white border-t border-zinc-800/80">

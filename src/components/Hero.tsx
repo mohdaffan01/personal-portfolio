@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { heroData } from "../data/hero";
+import { AnimatedSections } from "../hooks/useIntersectionObserver";
 
-import { heroData } from "../data/hero.js";
+interface HeroProps {
+    hasAnimated: AnimatedSections;
+}
 
-const Hero = ({ hasAnimated }) => {
-    const [currentTextIndex, setCurrentTextIndex] = useState(0);
-    const [currentText, setCurrentText] = useState('');
-    const [isDeleting, setIsDeleting] = useState(false);
-    const [typingSpeed, setTypingSpeed] = useState(150);
+const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
+    const [currentTextIndex, setCurrentTextIndex] = useState<number>(0);
+    const [currentText, setCurrentText] = useState<string>('');
+    const [isDeleting, setIsDeleting] = useState<boolean>(false);
+    const [typingSpeed, setTypingSpeed] = useState<number>(150);
 
     const { roles } = heroData;
     useEffect(() => {
@@ -31,7 +35,7 @@ const Hero = ({ hasAnimated }) => {
             //deleting effect 
             if (currentText.length > 0) {
                 const timeout = setTimeout(() => {
-                    setCurrentText(currentText.slice(0, currentText.length - 1))
+                    setCurrentText(currentText.slice(0, currentText.length - 1));
                 }, typingSpeed);
                 return () => clearTimeout(timeout);
             } else {
@@ -42,8 +46,8 @@ const Hero = ({ hasAnimated }) => {
         }
     }, [currentText, currentTextIndex, isDeleting, typingSpeed, roles]);
 
-    const scrollToAbout = () => {
-        document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+    const scrollToAbout = (): void => {
+        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (
@@ -154,8 +158,6 @@ const Hero = ({ hasAnimated }) => {
             
         </section>
     );
-
-
 };
 
 export default Hero;

@@ -1,6 +1,6 @@
 import React from "react";
 
-const Footer = () => {
+const Footer: React.FC = () => {
     return (
         <footer className="border-t border-zinc-800/80 bg-black py-8 px-6">
             <div className="max-w-6xl mx-auto text-center">

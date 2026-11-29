@@ -1,19 +1,24 @@
 import React, { useState, useEffect, useRef } from "react";
 
+interface Point {
+    x: number;
+    y: number;
+}
+
 const TRAIL_MAX_LENGTH = 24;
 
-const CursorTrail = () => {
-    const trailHistoryRef = useRef([]);
-    const [trailPoints, setTrailPoints] = useState([]);
-    const [isVisible, setIsVisible] = useState(false);
-    const animFrameRef = useRef(null);
-    const isMovingRef = useRef(false);
-    const stopTimerRef = useRef(null);
+const CursorTrail: React.FC = () => {
+    const trailHistoryRef = useRef<Point[]>([]);
+    const [trailPoints, setTrailPoints] = useState<Point[]>([]);
+    const [isVisible, setIsVisible] = useState<boolean>(false);
+    const animFrameRef = useRef<number | null>(null);
+    const isMovingRef = useRef<boolean>(false);
+    const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
-        const handleMouseMove = (e) => {
+        const handleMouseMove = (e: MouseEvent): void => {
             setIsVisible(true);
-            const currentPos = {
+            const currentPos: Point = {
                 x: e.clientX,
                 y: e.clientY,
             };
@@ -30,7 +35,7 @@ const CursorTrail = () => {
             }, 60);
         };
 
-        const handleMouseLeave = () => {
+        const handleMouseLeave = (): void => {
             setIsVisible(false);
         };
 
@@ -38,7 +43,7 @@ const CursorTrail = () => {
         document.addEventListener("mouseleave", handleMouseLeave);
 
         let active = true;
-        const animate = () => {
+        const animate = (): void => {
             if (!active) return;
             if (!isMovingRef.current && trailHistoryRef.current.length > 1) {
                 trailHistoryRef.current.pop();

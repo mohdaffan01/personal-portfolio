@@ -1,20 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
-const Navigation = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+interface NavItem {
+  href: string;
+  label: string;
+}
 
-  const toggleMobileMenu = () => {
+const Navigation: React.FC = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+
+  const toggleMobileMenu = (): void => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  const closeMobileMenu = () => {
+  const closeMobileMenu = (): void => {
     setIsMobileMenuOpen(false);
   };
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
+  const scrollToSection = (href: string): void => {
+    const element = document.querySelector<HTMLElement>(href);
     if (element) {
       const navHight = 60;
       const elementPosition = element.offsetTop - navHight;
@@ -27,19 +32,20 @@ const Navigation = () => {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
+    const handleScroll = (): void => {
       setIsScrolled(window.scrollY > 50); //Scrolled down more than 50px
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { href: "#about", label: "About" },
     { href: "#projects", label: "Projects" },
     { href: "#skills", label: "skills" },
     { href: "#contact", label: "Contact" },
   ];
+
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-md border-b border-red-500/80 hover:border-red-600/50 shadow-lg" : "bg-transparent"}`}
@@ -108,4 +114,5 @@ const Navigation = () => {
     </nav>
   );
 };
+
 export default Navigation;

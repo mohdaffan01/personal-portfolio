@@ -1,8 +1,19 @@
 import React from "react";
-import { Github, Linkedin, Mail, Code, Server, Smartphone, ExternalLink } from 'lucide-react'
+import { Github, Linkedin, Mail, Code, Server, Smartphone, ExternalLink } from 'lucide-react';
+import { AnimatedSections } from "../hooks/useIntersectionObserver";
 
-const About = ({ hasAnimated }) => {
-    const features = [
+interface AboutProps {
+    hasAnimated: AnimatedSections;
+}
+
+interface FeatureItem {
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+}
+
+const About: React.FC<AboutProps> = ({ hasAnimated }) => {
+    const features: FeatureItem[] = [
         {
             icon: <Code className="w-8 h-8 mb-4 text-slate-300 group-hover:text-red-500 transition-colors" />,
             title: "Clean Code",
@@ -23,7 +34,6 @@ const About = ({ hasAnimated }) => {
             title: "Performance",
             description: "Optimizing backend logic, API responses, and database queries to improve application performance and reliability."
         }
-
     ];
 
     return (
@@ -53,9 +63,8 @@ const About = ({ hasAnimated }) => {
                     </div>
                 </div>
             </div>
-
         </section>
-    )
-}
+    );
+};
 
 export default About;
