@@ -129,11 +129,10 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
                 <React.Fragment key={item.id}>
                   {idx > 0 && (
                     <span
-                      className={`mx-1 h-3.5 w-px shrink-0 transition-opacity duration-150 ${
-                        hideDivider
-                          ? "opacity-0"
-                          : "bg-[#d6cfc2] opacity-100 dark:bg-[#2c313a]"
-                      }`}
+                      className={`mx-1 h-3.5 w-px shrink-0 transition-opacity duration-150 ${hideDivider
+                        ? "opacity-0"
+                        : "bg-[#d6cfc2] opacity-100 dark:bg-[#2c313a]"
+                        }`}
                     />
                   )}
                   <a
@@ -142,11 +141,10 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
                       e.preventDefault();
                       scrollToSection(item.href, item.id);
                     }}
-                    className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${
-                      isActive
-                        ? "border-[#d8d0c1] bg-[#faf7f0] text-[#1c1917] shadow-xs dark:border-[#343a44] dark:bg-[#262b33] dark:text-[#f4f4f5]"
-                        : "border-transparent text-[#57534e] hover:text-[#1c1917] dark:text-[#8b919c] dark:hover:text-[#f4f4f5]"
-                    }`}
+                    className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${isActive
+                      ? "border-[#d8d0c1] bg-[#faf7f0] text-[#1c1917] shadow-xs dark:border-[#343a44] dark:bg-[#262b33] dark:text-[#f4f4f5]"
+                      : "border-transparent text-[#57534e] hover:text-[#1c1917] dark:text-[#8b919c] dark:hover:text-[#f4f4f5]"
+                      }`}
                   >
                     {isActive && (
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
@@ -199,9 +197,8 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden transition-all duration-300 ease-in-out ${
-            isMobileMenuOpen ? "mt-3 max-h-96 opacity-100" : "max-h-0 overflow-hidden opacity-0"
-          }`}
+          className={`md:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "mt-3 max-h-96 opacity-100" : "max-h-0 overflow-hidden opacity-0"
+            }`}
         >
           <div className="space-y-1.5 rounded-xl border border-[#ddd6c8] bg-[#f2ede2] p-2.5 dark:border-[#2a2f38] dark:bg-[#1c2026]">
             {navItems.map((item) => {
@@ -214,18 +211,16 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
                     e.preventDefault();
                     scrollToSection(item.href, item.id);
                   }}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${
-                    isActive
-                      ? "bg-[#faf7f0] text-[#1c1917] dark:bg-[#262b33] dark:text-[#f4f4f5]"
-                      : "text-[#57534e] hover:text-[#ff7a18] dark:text-[#8b919c]"
-                  }`}
+                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs tracking-[0.14em] transition-colors ${isActive
+                    ? "bg-[#faf7f0] text-[#1c1917] dark:bg-[#262b33] dark:text-[#f4f4f5]"
+                    : "text-[#57534e] hover:text-[#ff7a18] dark:text-[#8b919c]"
+                    }`}
                 >
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isActive
-                        ? "bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]"
-                        : "bg-zinc-300 dark:bg-zinc-600"
-                    }`}
+                    className={`h-1.5 w-1.5 rounded-full ${isActive
+                      ? "bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]"
+                      : "bg-zinc-300 dark:bg-zinc-600"
+                      }`}
                   />
                   {item.label}
                 </a>
