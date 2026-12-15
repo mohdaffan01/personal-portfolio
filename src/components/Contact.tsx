@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Github, Linkedin, Sparkles, Sprout } from "lucide-react";
+import { Mail, Github, Linkedin, Lightbulb, Sprout } from "lucide-react";
 import { contactLinks } from "../data/contact";
 import { AnimatedSections } from "../hooks/useIntersectionObserver";
 import SectionHeader from "./SectionHeader";
@@ -23,9 +23,8 @@ const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
     return (
         <section
             id="contact"
-            className={`relative overflow-hidden rounded-3xl border border-[#ddd6c8] bg-[#faf7f0] p-7 shadow-sm transition-all duration-1000 delay-300 sm:p-10 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] ${
-                hasAnimated.contact ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
+            className={`relative overflow-hidden rounded-3xl border border-[#ddd6c8] bg-[#faf7f0] p-7 shadow-sm transition-all duration-1000 delay-300 sm:p-10 dark:border-[#262a31] dark:bg-[#171a1e] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] ${hasAnimated.contact ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
         >
             <div className="relative z-10">
                 <SectionHeader
@@ -41,7 +40,7 @@ const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
                     <div className="rounded-2xl border border-[#e2dbcd] bg-[#f3eee4] p-6 transition-colors hover:border-[#ff7a18]/45 sm:p-7 dark:border-[#2a2f37] dark:bg-[#1d2025]">
                         <div className="mb-5 flex items-center gap-3">
                             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d8d0c1] bg-[#faf7f0] text-[#ff7a18] dark:border-[#323741] dark:bg-[#252930]">
-                                <Sparkles className="h-4 w-4" />
+                                <Lightbulb className="h-4 w-4" />
                             </div>
                             <span className="font-mono text-[11px] tracking-[0.18em] text-[#78716c] uppercase dark:text-[#7c828d]">
                                 PROJECTS &amp; IDEAS
