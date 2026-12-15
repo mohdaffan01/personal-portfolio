@@ -114,9 +114,9 @@ const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
                                 <a
                                     key={index}
                                     href={button.href}
-                                    className="group inline-flex items-center gap-3 rounded-full border border-[#292524] bg-[#1c1917] py-1.5 pr-5 pl-1.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:border-[#ff7a18]/70 hover:shadow-[0_0_20px_rgba(255,122,24,0.25)] dark:border-[#343a44] dark:bg-[#23272e]"
+                                    className="group inline-flex items-center gap-3 rounded-full border border-[#292524] bg-[#1c1917] py-1.5 pr-5 pl-1.5 text-sm font-semibold text-[#ff7a18] shadow-sm transition-all duration-300 hover:border-[#ff7a18]/70 dark:border-[#343a44] dark:bg-[#23272e] dark:text-[#ff8a2b]"
                                 >
-                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a2b] to-[#f96302] text-white shadow-[0_0_16px_rgba(255,122,24,0.65)] transition-transform duration-300 group-hover:scale-105">
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#ff7a18] transition-transform duration-300 group-hover:scale-105 dark:text-[#ff8a2b]">
                                         <ArrowRight className="h-4 w-4" />
                                     </span>
                                     <span>{button.text}</span>

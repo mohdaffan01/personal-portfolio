@@ -85,9 +85,9 @@ const Contact: React.FC<ContactProps> = ({ hasAnimated }) => {
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-3 rounded-full border border-zinc-800 bg-[#1c2026] py-1.5 pr-5 pl-1.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:border-[#ff7a18]/70 hover:shadow-[0_0_22px_rgba(255,122,24,0.28)] dark:border-[#343a44] dark:bg-[#242830]"
+                            className="group inline-flex items-center gap-3 rounded-full border border-zinc-800 bg-[#1c2026] py-1.5 pr-5 pl-1.5 text-sm font-semibold text-[#ff7a18] shadow-sm transition-all duration-300 hover:scale-[1.02] hover:border-[#ff7a18]/70 dark:border-[#343a44] dark:bg-[#242830] dark:text-[#ff8a2b]"
                         >
-                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a2b] to-[#f96302] text-white shadow-[0_0_16px_rgba(255,122,24,0.65)] transition-transform duration-300 group-hover:scale-105">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#ff7a18] transition-transform duration-300 group-hover:scale-105 dark:text-[#ff8a2b]">
                                 {link.icon}
                             </span>
                             <span>{link.label}</span>
