@@ -9,7 +9,7 @@ const Footer: React.FC = () => {
                 </p>
                 <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#78716c] uppercase dark:text-[#6b7280]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a18] shadow-[0_0_6px_#ff7a18]" />
-                    <span>ALL SYSTEMS OPERATIONAL</span>
+                    <span>OPEN TO WORK</span>
                 </div>
             </div>
         </footer>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Download } from "lucide-react";
 import { Theme } from "../hooks/useTheme";
+import { resumeData } from "../data/resume";
 
 interface NavItem {
   href: string;
@@ -103,9 +104,8 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
             onClick={() => scrollToSection("#hero", "hero")}
             className="flex items-center gap-3 text-left cursor-pointer group"
           >
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#d8d0c1] bg-[#f2ede2] text-sm font-bold text-[#1c1917] transition-colors group-hover:border-[#ff7a18]/60 dark:border-[#2e333c] dark:bg-[#1e2228] dark:text-[#f4f4f5]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d8d0c1] bg-[#f2ede2] text-sm font-bold text-[#1c1917] transition-colors group-hover:border-[#ff7a18]/60 dark:border-[#2e333c] dark:bg-[#1e2228] dark:text-[#f4f4f5]">
               <span>A</span>
-              <span className="absolute -top-0.5 right-0.5 h-2 w-2 rounded-full bg-[#ff7a18] shadow-[0_0_8px_#ff7a18]" />
             </div>
             <div className="leading-tight">
               <div className="text-sm font-bold tracking-[0.18em] text-[#1c1917] dark:text-[#f4f4f5]">
@@ -158,8 +158,20 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
             })}
           </nav>
 
-          {/* Right: Circular Theme Toggle + Mobile Menu Button */}
+          {/* Right: Resume Download + Circular Theme Toggle + Mobile Menu Button */}
           <div className="flex items-center gap-2.5">
+            <a
+              href={resumeData.fileUrl}
+              download={resumeData.fileUrl.startsWith("http") ? undefined : resumeData.fileName}
+              target={resumeData.fileUrl.startsWith("http") ? "_blank" : undefined}
+              rel={resumeData.fileUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+              aria-label="Download Resume PDF"
+              className="group hidden sm:inline-flex h-10 items-center gap-2 rounded-xl border border-[#d8d0c1] bg-[#faf7f0] px-3.5 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1c1917] uppercase shadow-xs transition-all duration-200 hover:border-[#ff7a18]/60 hover:text-[#ff7a18] dark:border-[#343a44] dark:bg-[#262b33] dark:text-[#f4f4f5] dark:hover:border-[#ff7a18]/60 dark:hover:text-[#ff8a2b]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#ff7a18] transition-transform duration-200 group-hover:translate-y-[1px]" />
+              <span>{resumeData.label}</span>
+            </a>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -188,7 +200,7 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
         {/* Mobile Menu */}
         <div
           className={`md:hidden transition-all duration-300 ease-in-out ${
-            isMobileMenuOpen ? "mt-3 max-h-80 opacity-100" : "max-h-0 overflow-hidden opacity-0"
+            isMobileMenuOpen ? "mt-3 max-h-96 opacity-100" : "max-h-0 overflow-hidden opacity-0"
           }`}
         >
           <div className="space-y-1.5 rounded-xl border border-[#ddd6c8] bg-[#f2ede2] p-2.5 dark:border-[#2a2f38] dark:bg-[#1c2026]">
@@ -219,6 +231,17 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
                 </a>
               );
             })}
+            <a
+              href={resumeData.fileUrl}
+              download={resumeData.fileUrl.startsWith("http") ? undefined : resumeData.fileName}
+              target={resumeData.fileUrl.startsWith("http") ? "_blank" : undefined}
+              rel={resumeData.fileUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+              onClick={closeMobileMenu}
+              className="group mt-1.5 flex items-center justify-center gap-2 rounded-xl border border-[#d8d0c1] bg-[#faf7f0] px-3 py-2 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1c1917] uppercase shadow-xs transition-colors hover:border-[#ff7a18]/60 hover:text-[#ff7a18] dark:border-[#343a44] dark:bg-[#262b33] dark:text-[#f4f4f5] dark:hover:border-[#ff7a18]/60 dark:hover:text-[#ff8a2b]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#ff7a18] transition-transform duration-200 group-hover:translate-y-[1px]" />
+              <span>{resumeData.label}</span>
+            </a>
           </div>
         </div>
       </div>

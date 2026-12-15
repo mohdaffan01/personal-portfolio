@@ -90,7 +90,11 @@ const Hero: React.FC<HeroProps> = ({ hasAnimated }) => {
                     {/* Typewriter Role */}
                     <div className="mt-3 min-h-[3.2rem] sm:min-h-[3.5rem]">
                         <h2 className="text-xl font-medium text-[#57534e] sm:text-2xl dark:text-[#a1a6b0]">
-                            I am a{" "}
+                            {heroData.rolePrefix && (
+                                <span className="mr-2 font-mono text-sm tracking-[0.12em] text-[#78716c] sm:text-base dark:text-[#7c828d]">
+                                    {heroData.rolePrefix}
+                                </span>
+                            )}
                             <span className="font-semibold text-[#ff7a18]">
                                 {currentText}
                                 <span className="animate-pulse font-bold text-[#ff7a18]">|</span>

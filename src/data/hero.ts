@@ -18,6 +18,7 @@ export interface HeroCtaButton {
 export interface HeroData {
     greeting: string;
     name: string;
+    rolePrefix: string;
     roles: string[];
     description: string;
     stats: HeroStat[];
@@ -28,11 +29,12 @@ export interface HeroData {
 export const heroData: HeroData = {
     greeting: "⚫Hello, I'm",
     name: "Mohd Affan",
+    rolePrefix: "role //",
     roles: [
         "MERN Stack Developer",
         "Java developer",
         "Node.js Backend Architect",
-        "Distributed Systems Builder",
+        "Distributed Systems & HLD",
 
     ],
     description: "I architect and engineer production-grade, low-latency systems using JavaScript, TypeScript, Node.js, and React, specializing in secure and scalable full-stack MERN applications. Backed by strong High-Level & Low-Level System Design (HLD/LLD), SQL optimization, and Dockerized deployments, I connect intuitive user interfaces with resilient backend architecture—enhanced with AI-powered workflows to solve complex, real-world problems.",
