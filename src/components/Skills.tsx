@@ -34,7 +34,6 @@ const Skills: React.FC<SkillsProps> = ({ hasAnimated }) => {
                                     <span className="font-mono text-[11px] text-[#78716c] dark:text-[#6b7280]">
                                         0{index + 1}
                                     </span>
-                                    <span className="text-[#ff7a18]">—</span>
                                     <h3 className="text-base font-semibold text-[#1c1917] dark:text-[#f4f4f5]">
                                         {skillGroup.category}
                                     </h3>
