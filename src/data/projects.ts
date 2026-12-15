@@ -1,8 +1,15 @@
 
+import distributedApiGatewayImg from "../assets/projects-img/distributed-api-gateway.jpg";
+import proxyServerImg from "../assets/projects-img/proxy-server.jpg";
+import adminDashboardImg from "../assets/projects-img/admin-dashboard.webp";
+import personalPortfolioImg from "../assets/projects-img/personal-portfolio.png";
+
+// Add images by importing from "../assets/..." or placing files in public/projects/ and using "/projects/name.png"
 export interface Project {
   title: string;
   description: string;
   tech: string[];
+  image?: string;
   github: string;
   demo: string;
 }
@@ -28,6 +35,8 @@ export const projects: Project[] = [
     "REST API"
   ],
 
+  image: distributedApiGatewayImg,
+
   github: "https://github.com/mohdaffan01/distributed-api-gateway",
 
   demo: "https://github.com/mohdaffan01/distributed-api-gateway",
@@ -46,6 +55,7 @@ export const projects: Project[] = [
       "Linux Networking",
       "Semaphore & Mutex Synchronization"
     ],
+    image: proxyServerImg,
     github: "https://github.com/mohdaffan01/proxy-server",
     demo: "https://github.com/mohdaffan01/proxy-server",
   },
@@ -60,6 +70,7 @@ export const projects: Project[] = [
       "Express.js",
       "MongoDB"
     ],
+    image: adminDashboardImg,
     github: "https://github.com/mohdaffan01/MERN-projects/tree/main/admin-dashboard",
     demo: "https://github.com/mohdaffan01/MERN-projects/tree/main/admin-dashboard",
   },
@@ -67,6 +78,7 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     description: "A modern and responsive personal portfolio showcasing projects, skills, and experience with smooth animations.",
     tech: ["React", "Tailwind CSS", "vite"],
+    image: personalPortfolioImg,
     github: "https://github.com/mohdaffan01/personal-portfolio",
     demo: "https://affan-personalportfolio.netlify.app/",
   },
