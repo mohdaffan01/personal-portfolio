@@ -8,6 +8,6 @@ export interface ResumeData {
 
 export const resumeData: ResumeData = {
   label: "Resume",
-  fileUrl: "https://drive.google.com/uc?export=download&id=1BLwfdYbuwQpGT0B-fyBH97B2_ByXgSoX",
+  fileUrl: "https://drive.google.com/uc?export=download&id=1Hq2jb2vrFYc1eBULyOHvu8aIMLPchnM1",
   fileName: "Mohd_Affan_Resume.pdf",
 };
